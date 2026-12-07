@@ -1,0 +1,25 @@
+---
+- name: Linux Service Status Check
+  hosts: linux_servers
+  gather_facts: false
+
+  tasks:
+    - name: Check service status
+      ansible.builtin.command:
+        cmd: "systemctl is-active {{ item }}"
+      loop:
+        - ssh
+        - docker
+        - ufw
+      loop_control:
+        label: "{{ item }}"
+      register: service_status
+      changed_when: false
+      failed_when: false
+
+    - name: Display service status
+      ansible.builtin.debug:
+        msg: "{{ item.item }} service on {{ inventory_hostname }} is {{ item.stdout }}"
+      loop: "{{ service_status.results }}"
+      loop_control:
+        label: "{{ item.item }}"
