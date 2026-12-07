@@ -1,0 +1,2 @@
+[linux_servers]
+linuxlab ansible_host=MANAGED_NODE_IP ansible_user=MANAGED_NODE_USER

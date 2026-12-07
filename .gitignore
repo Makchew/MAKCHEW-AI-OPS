@@ -37,3 +37,6 @@ venv/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Private Ansible inventory
+ansible/inventory/hosts.ini

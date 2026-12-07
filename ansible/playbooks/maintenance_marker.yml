@@ -1,0 +1,15 @@
+---
+- name: Create Maintenance Marker
+  hosts: linux_servers
+  gather_facts: false
+
+  tasks:
+    - name: Create maintenance marker file
+      ansible.builtin.copy:
+        dest: /tmp/ansible-maintenance-check.txt
+        content: |
+          Managed by MAKCHEW AI OPS
+          Host: LinuxLab
+          Purpose: Ansible automation test
+        owner: makchew
+        mode: '0644'
