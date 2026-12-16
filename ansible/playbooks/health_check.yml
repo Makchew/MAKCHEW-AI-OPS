@@ -1,0 +1,38 @@
+---
+- name: Linux Infrastructure Health Check
+  hosts: linux_servers
+  gather_facts: true
+
+  tasks:
+    - name: Display system uptime
+      ansible.builtin.command:
+        cmd: uptime -p
+      register: system_uptime
+      changed_when: false
+
+    - name: Display CPU information
+      ansible.builtin.debug:
+        msg: "CPU cores: {{ ansible_processor_vcpus }}"
+
+    - name: Display memory usage
+      ansible.builtin.debug:
+        msg: >-
+          Total memory: {{ ansible_memory_mb.real.total }} MB.
+          Used memory: {{ ansible_memory_mb.real.used }} MB.
+          Free memory: {{ ansible_memory_mb.real.free }} MB.
+          No-cache free memory: {{ ansible_memory_mb.nocache.free }} MB.
+          Swap used: {{ ansible_memory_mb.swap.used }} MB.
+
+    - name: Check root filesystem usage
+      ansible.builtin.command:
+        cmd: df -h /
+      register: disk_usage
+      changed_when: false
+
+    - name: Display disk usage
+      ansible.builtin.debug:
+        var: disk_usage.stdout_lines
+
+    - name: Display uptime result
+      ansible.builtin.debug:
+        msg: "{{ system_uptime.stdout }}"
