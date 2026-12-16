@@ -257,3 +257,57 @@ Observed root filesystem:
 **Deployment milestone:** Oracle Cloud instance successfully provisioned, public IPv4 assigned, and SSH access from AI-MANAGER confirmed.
 
 **Next milestone:** Prepare Ubuntu and deploy BIND9.
+
+
+## Deployment Progress — December 15, 2026
+
+### Operating System Preparation — Completed
+
+Successfully prepared the Oracle Cloud DNS server (`MAKCHEW-DNS01`) for DNS software installation.
+
+**System information:**
+- Hostname: `makchew-dns01-vnic`
+- Operating System: Ubuntu 24.04.5 LTS
+- Architecture: x86-64
+- Private IP: `10.0.1.226`
+- Network Interface: `ens3`
+- Default Gateway: `10.0.1.1`
+
+**Completed tasks:**
+- [x] Established SSH connectivity from AI-MANAGER.
+- [x] Configured SSH shortcut (`ssh makchew-dns`).
+- [x] Verified hostname and operating system.
+- [x] Verified private IP address and default route.
+- [x] Confirmed external DNS resolution.
+- [x] Confirmed outbound HTTPS connectivity.
+- [x] Updated Ubuntu package lists.
+- [x] Upgraded installed Ubuntu packages.
+- [x] Rebooted server to load updated kernel.
+- [x] Verified updated kernel: `7.0.0-1020-oracle`.
+- [x] Confirmed no reboot is currently required.
+
+### Current Deployment Status
+
+The Oracle DNS server is patched and ready for DNS software installation.
+
+**Not yet completed:**
+- [ ] Install BIND9.
+- [ ] Configure authoritative-only DNS.
+- [ ] Disable public recursive DNS.
+- [ ] Configure DNS zone files.
+- [ ] Configure DNS security rules.
+- [ ] Configure nameservers and registrar glue records.
+- [ ] Test external DNS resolution.
+- [ ] Integrate DNS management with Ansible.
+
+### Next Session — BIND9 Installation
+
+Connect from AI-MANAGER:
+
+`ssh makchew-dns`
+
+Install the required packages:
+
+`sudo apt install bind9 bind9-utils dnsutils`
+
+Do not configure public DNS recursion. The intended deployment is an authoritative-only DNS server.
